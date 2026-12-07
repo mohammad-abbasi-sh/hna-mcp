@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hna-mcp"
+version = "0.1.0"
+description = "Unofficial read-only MCP server for hna.de (Hessische/Niedersächsische Allgemeine, HNA) — the Kassel regional daily (Ippen group): latest news, news by section, search, news by author, sections directory and full article text via the official RSS feeds"
+readme = "README.md"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "mcp<2",
+    "httpx>=0.27",
+]
+authors = [{ name = "Mohammad Abbasi" }]
+
+[project.scripts]
+hna-mcp = "hna_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hna_mcp"]
+
+[tool.pytest.ini_options]
+markers = ["live: tests that hit the real www.hna.de feeds"]
